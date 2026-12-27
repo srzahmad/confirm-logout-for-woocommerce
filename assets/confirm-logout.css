@@ -1,0 +1,179 @@
+/* Confirm Logout for WooCommerce. Change the look with the --clfw-* variables on #clfw. */
+#clfw {
+	--clfw-accent: #1f2937;
+	--clfw-surface: #fff;
+	--clfw-text: #1f2937;
+	--clfw-heading: #111827;
+	--clfw-muted: #6b7280;
+	--clfw-line: #e5e7eb;
+	--clfw-radius: 14px;
+	--clfw-button-radius: 8px;
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 2147483000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	padding: 20px;
+	font-family: inherit;
+	-webkit-tap-highlight-color: transparent;
+}
+
+#clfw[hidden] {
+	display: none !important;
+}
+
+#clfw .clfw-backdrop {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	background: rgba(17, 24, 39, 0.55);
+	opacity: 0;
+	transition: opacity 0.16s ease;
+}
+
+#clfw .clfw-card {
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 360px;
+	margin: 0;
+	padding: 24px 22px 20px;
+	background: var(--clfw-surface);
+	color: var(--clfw-text);
+	border: 1px solid var(--clfw-line);
+	border-radius: var(--clfw-radius);
+	box-shadow: 0 20px 50px rgba(17, 24, 39, 0.28);
+	text-align: center;
+	opacity: 0;
+	transform: translateY(8px) scale(0.98);
+	transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+#clfw.is-in .clfw-backdrop {
+	opacity: 1;
+}
+
+#clfw.is-in .clfw-card {
+	opacity: 1;
+	transform: none;
+}
+
+#clfw .clfw-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	margin: 0 auto;
+	border-radius: 50%;
+	background: rgba(17, 24, 39, 0.07);
+	color: var(--clfw-accent);
+}
+
+#clfw .clfw-icon svg {
+	display: block;
+	width: 24px;
+	height: 24px;
+}
+
+#clfw .clfw-title {
+	margin: 14px 0 6px;
+	padding: 0;
+	font-family: inherit;
+	font-size: 19px;
+	line-height: 1.3;
+	font-weight: 700;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--clfw-heading);
+}
+
+#clfw .clfw-message {
+	margin: 0 0 20px;
+	padding: 0;
+	font-size: 14.5px;
+	line-height: 1.5;
+	color: var(--clfw-muted);
+}
+
+#clfw .clfw-buttons {
+	display: flex;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+}
+
+#clfw .clfw-button {
+	flex: 1 1 0;
+	min-width: 0;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 46px;
+	min-height: 46px;
+	margin: 0;
+	padding: 0 14px;
+	border-radius: var(--clfw-button-radius);
+	font-family: inherit;
+	font-size: 15px;
+	line-height: 1;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	text-shadow: none;
+	box-shadow: none;
+	opacity: 1;
+	cursor: pointer;
+	transition: filter 0.12s ease, background-color 0.12s ease;
+}
+
+#clfw .clfw-cancel {
+	background: var(--clfw-surface);
+	color: var(--clfw-text);
+	border: 1px solid var(--clfw-line);
+}
+
+#clfw .clfw-cancel:hover {
+	background: #f3f4f6;
+	color: var(--clfw-text);
+}
+
+#clfw .clfw-confirm {
+	background: var(--clfw-accent);
+	color: #fff;
+	border: 1px solid var(--clfw-accent);
+}
+
+#clfw .clfw-confirm:hover {
+	filter: brightness(0.9);
+	color: #fff;
+}
+
+#clfw .clfw-button:focus-visible {
+	outline: 3px solid var(--clfw-accent);
+	outline-offset: 2px;
+}
+
+#clfw .clfw-button[disabled] {
+	opacity: 0.65;
+	cursor: default;
+}
+
+html.clfw-open {
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#clfw .clfw-backdrop,
+	#clfw .clfw-card {
+		transition: none;
+	}
+}
